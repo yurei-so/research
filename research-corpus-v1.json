@@ -1,7 +1,7 @@
 {
   "schema": "research-corpus/v1",
-  "generated_at": "2026-11-25T21:57:01.000Z",
-  "source_revision": "eb93721bf7b5",
+  "generated_at": "2026-12-29T21:24:35.000Z",
+  "source_revision": "4a344a4d3337",
   "families": [
     {
       "id": "composition",
@@ -41,6 +41,139 @@
     }
   ],
   "labnotes": [
+    {
+      "id": "prosody-023",
+      "family": "prosody",
+      "title": "Blinded stock WhisperSpeech comparison",
+      "date": "2026-12-29",
+      "status": "complete",
+      "outcome": "mixed",
+      "question": "Does stock WhisperSpeech supply an acceptable perceptual baseline relative to stock Kokoro on new conversational utterances?",
+      "tags": [
+        "conversational-prosody",
+        "synthetic-audio",
+        "blinded-review",
+        "naturalness",
+        "mixed-result"
+      ],
+      "relations": [
+        {
+          "target": "prosody-022",
+          "type": "extends",
+          "rationale": "Tests the stock model perceptually after the mechanical gate."
+        },
+        {
+          "target": "prosody-021",
+          "type": "motivated-by",
+          "rationale": "Uses the previous synthesizer as a baseline rather than extending its handcrafted controls."
+        }
+      ]
+    },
+    {
+      "id": "prosody-022",
+      "family": "prosody",
+      "title": "Modular WhisperSpeech baseline and conditioning seam",
+      "date": "2026-12-29",
+      "status": "complete",
+      "outcome": "positive",
+      "question": "Can a small trainable global/local prosody adapter receive gradients through a frozen semantic-to-acoustic speech model?",
+      "tags": [
+        "conversational-prosody",
+        "synthetic-audio",
+        "prosody-fingerprint",
+        "latency",
+        "positive-result"
+      ],
+      "relations": [
+        {
+          "target": "prosody-020",
+          "type": "extends",
+          "rationale": "Applies the frozen encoder to a new stock synthesizer's waveform."
+        },
+        {
+          "target": "prosody-021",
+          "type": "motivated-by",
+          "rationale": "Tests a modular native conditioning interface instead of manually manipulating an existing predictor."
+        }
+      ]
+    },
+    {
+      "id": "prosody-021",
+      "family": "prosody",
+      "title": "Native duration and pitch-control pilots",
+      "date": "2026-12-27",
+      "status": "complete",
+      "outcome": "mixed",
+      "question": "Can bounded interventions in a frozen TTS predictor change perceived delivery without post-hoc waveform manipulation?",
+      "tags": [
+        "conversational-prosody",
+        "synthetic-audio",
+        "blinded-review",
+        "naturalness",
+        "mixed-result"
+      ],
+      "relations": [
+        {
+          "target": "prosody-019",
+          "type": "extends",
+          "rationale": "Moves from text punctuation to native duration and pitch control."
+        },
+        {
+          "target": "prosody-020",
+          "type": "reuses-apparatus",
+          "rationale": "Reuses the frozen encoder as a diagnostic, not an emotion score."
+        },
+        {
+          "target": "prosody-009",
+          "type": "extends",
+          "rationale": "Tests internal prediction controls rather than phoneme stress markup."
+        }
+      ]
+    },
+    {
+      "id": "prosody-020",
+      "family": "prosody",
+      "title": "Frozen emotion2vec acoustic timing probe",
+      "date": "2026-12-27",
+      "status": "complete",
+      "outcome": "inconclusive",
+      "question": "Do frozen emotion2vec frame representations preserve a known internal-pause cue in held-out synthetic wording?",
+      "tags": [
+        "conversational-prosody",
+        "synthetic-audio",
+        "prosody-fingerprint",
+        "inconclusive-result"
+      ],
+      "relations": [
+        {
+          "target": "prosody-019",
+          "type": "reuses-data",
+          "rationale": "Reuses its sixteen provenance-checked synthetic candidate recordings."
+        }
+      ]
+    },
+    {
+      "id": "prosody-019",
+      "family": "prosody",
+      "title": "Constrained LLM punctuation pre-pass",
+      "date": "2026-12-27",
+      "status": "complete",
+      "outcome": "negative",
+      "question": "Can a small language model improve conversational prosody through constrained text edits alone?",
+      "tags": [
+        "conversational-prosody",
+        "synthetic-audio",
+        "blinded-review",
+        "negative-result"
+      ],
+      "relations": [
+        {
+          "target": "prosody-018",
+          "type": "motivated-by",
+          "rationale": "Revisits context-conditioned delivery with an inexpensive text-only planning stage."
+        }
+      ]
+    },
     {
       "id": "multiview-cameras-006",
       "family": "multiview-cameras",

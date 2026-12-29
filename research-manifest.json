@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-25T21:57:01.000Z",
-  "source_revision": "eb93721bf7b5",
+  "generated_at": "2026-12-29T21:24:35.000Z",
+  "source_revision": "4a344a4d3337",
   "families": [
     {
       "id": "composition",
@@ -61,14 +61,14 @@
     {
       "id": "prosody",
       "title": "Prosody",
-      "labnote_count": 18,
-      "latest_labnote_id": "prosody-018",
+      "labnote_count": 23,
+      "latest_labnote_id": "prosody-023",
       "has_graph": true,
       "outcomes": {
-        "inconclusive": 4,
-        "mixed": 3,
-        "negative": 8,
-        "positive": 3
+        "inconclusive": 5,
+        "mixed": 5,
+        "negative": 9,
+        "positive": 4
       }
     },
     {
@@ -108,6 +108,213 @@
     }
   ],
   "labnotes": [
+    {
+      "id": "prosody-023",
+      "family": "prosody",
+      "title": "Blinded stock WhisperSpeech comparison",
+      "date": "2026-12-29",
+      "status": "complete",
+      "outcome": "mixed",
+      "question": "Does stock WhisperSpeech supply an acceptable perceptual baseline relative to stock Kokoro on new conversational utterances?",
+      "tags": [
+        "conversational-prosody",
+        "synthetic-audio",
+        "blinded-review",
+        "naturalness",
+        "mixed-result"
+      ],
+      "lineage": [
+        "prosody-022",
+        "prosody-021"
+      ],
+      "relations": [
+        {
+          "target": "prosody-022",
+          "type": "extends",
+          "rationale": "Tests the stock model perceptually after the mechanical gate."
+        },
+        {
+          "target": "prosody-021",
+          "type": "motivated-by",
+          "rationale": "Uses the previous synthesizer as a baseline rather than extending its handcrafted controls."
+        }
+      ],
+      "href": "labnotes/prosody-023/",
+      "timeline": {
+        "follows": [
+          "prosody-022",
+          "prosody-021"
+        ],
+        "continued_by": []
+      },
+      "result_summary": "Does stock WhisperSpeech supply an acceptable perceptual baseline relative to stock Kokoro on new conversational utterances?"
+    },
+    {
+      "id": "prosody-022",
+      "family": "prosody",
+      "title": "Modular WhisperSpeech baseline and conditioning seam",
+      "date": "2026-12-29",
+      "status": "complete",
+      "outcome": "positive",
+      "question": "Can a small trainable global/local prosody adapter receive gradients through a frozen semantic-to-acoustic speech model?",
+      "tags": [
+        "conversational-prosody",
+        "synthetic-audio",
+        "prosody-fingerprint",
+        "latency",
+        "positive-result"
+      ],
+      "lineage": [
+        "prosody-020",
+        "prosody-021"
+      ],
+      "relations": [
+        {
+          "target": "prosody-020",
+          "type": "extends",
+          "rationale": "Applies the frozen encoder to a new stock synthesizer's waveform."
+        },
+        {
+          "target": "prosody-021",
+          "type": "motivated-by",
+          "rationale": "Tests a modular native conditioning interface instead of manually manipulating an existing predictor."
+        }
+      ],
+      "href": "labnotes/prosody-022/",
+      "timeline": {
+        "follows": [
+          "prosody-020",
+          "prosody-021"
+        ],
+        "continued_by": [
+          "prosody-023"
+        ]
+      },
+      "result_summary": "Can a small trainable global/local prosody adapter receive gradients through a frozen semantic-to-acoustic speech model?"
+    },
+    {
+      "id": "prosody-021",
+      "family": "prosody",
+      "title": "Native duration and pitch-control pilots",
+      "date": "2026-12-27",
+      "status": "complete",
+      "outcome": "mixed",
+      "question": "Can bounded interventions in a frozen TTS predictor change perceived delivery without post-hoc waveform manipulation?",
+      "tags": [
+        "conversational-prosody",
+        "synthetic-audio",
+        "blinded-review",
+        "naturalness",
+        "mixed-result"
+      ],
+      "lineage": [
+        "prosody-019",
+        "prosody-020",
+        "prosody-009"
+      ],
+      "relations": [
+        {
+          "target": "prosody-019",
+          "type": "extends",
+          "rationale": "Moves from text punctuation to native duration and pitch control."
+        },
+        {
+          "target": "prosody-020",
+          "type": "reuses-apparatus",
+          "rationale": "Reuses the frozen encoder as a diagnostic, not an emotion score."
+        },
+        {
+          "target": "prosody-009",
+          "type": "extends",
+          "rationale": "Tests internal prediction controls rather than phoneme stress markup."
+        }
+      ],
+      "href": "labnotes/prosody-021/",
+      "timeline": {
+        "follows": [
+          "prosody-019",
+          "prosody-020",
+          "prosody-009"
+        ],
+        "continued_by": [
+          "prosody-022",
+          "prosody-023"
+        ]
+      },
+      "result_summary": "Can bounded interventions in a frozen TTS predictor change perceived delivery without post-hoc waveform manipulation?"
+    },
+    {
+      "id": "prosody-020",
+      "family": "prosody",
+      "title": "Frozen emotion2vec acoustic timing probe",
+      "date": "2026-12-27",
+      "status": "complete",
+      "outcome": "inconclusive",
+      "question": "Do frozen emotion2vec frame representations preserve a known internal-pause cue in held-out synthetic wording?",
+      "tags": [
+        "conversational-prosody",
+        "synthetic-audio",
+        "prosody-fingerprint",
+        "inconclusive-result"
+      ],
+      "lineage": [
+        "prosody-019"
+      ],
+      "relations": [
+        {
+          "target": "prosody-019",
+          "type": "reuses-data",
+          "rationale": "Reuses its sixteen provenance-checked synthetic candidate recordings."
+        }
+      ],
+      "href": "labnotes/prosody-020/",
+      "timeline": {
+        "follows": [
+          "prosody-019"
+        ],
+        "continued_by": [
+          "prosody-021",
+          "prosody-022"
+        ]
+      },
+      "result_summary": "The known manual hesitation contained an RMS-defined gap at approximately 1020–1200 ms; predicted pause frames occupied 1040–1160 ms. The encoder therefore preserves a useful timing signal in this narrow diagnostic."
+    },
+    {
+      "id": "prosody-019",
+      "family": "prosody",
+      "title": "Constrained LLM punctuation pre-pass",
+      "date": "2026-12-27",
+      "status": "complete",
+      "outcome": "negative",
+      "question": "Can a small language model improve conversational prosody through constrained text edits alone?",
+      "tags": [
+        "conversational-prosody",
+        "synthetic-audio",
+        "blinded-review",
+        "negative-result"
+      ],
+      "lineage": [
+        "prosody-018"
+      ],
+      "relations": [
+        {
+          "target": "prosody-018",
+          "type": "motivated-by",
+          "rationale": "Revisits context-conditioned delivery with an inexpensive text-only planning stage."
+        }
+      ],
+      "href": "labnotes/prosody-019/",
+      "timeline": {
+        "follows": [
+          "prosody-018"
+        ],
+        "continued_by": [
+          "prosody-020",
+          "prosody-021"
+        ]
+      },
+      "result_summary": "One listener selected a manual control twice, the model-edited arm zero times, the stock arm zero times, and no winner in four contexts. One manual selection reflected audible difference but was perceived as hesitation rather than the intended reassurance. A manual within-utte…"
+    },
     {
       "id": "multiview-cameras-006",
       "family": "multiview-cameras",
@@ -548,7 +755,9 @@
         "follows": [
           "prosody-017"
         ],
-        "continued_by": []
+        "continued_by": [
+          "prosody-019"
+        ]
       },
       "result_summary": "All twelve turn files were unique and passed the frozen mechanical duration checks. The isolated and conversation-aware assemblies were 12.61 and 13.25 seconds respectively."
     },
@@ -1765,7 +1974,8 @@
         ],
         "continued_by": [
           "prosody-010",
-          "prosody-012"
+          "prosody-012",
+          "prosody-021"
         ]
       },
       "result_summary": "The approval-gated scheduled run completed all four trials. Every condition changed exactly one competing token from primary to secondary stress; all intended and non-focus phonemes remained unchanged. Audio pairs were distinct and duration drift was 0.9–3.7 percent."

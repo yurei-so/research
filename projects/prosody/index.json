@@ -1,42 +1,42 @@
 {
   "schema": "research-family-overview/v1",
-  "generated_at": "2026-11-25T21:57:01.000Z",
-  "source_revision": "eb93721bf7b5",
+  "generated_at": "2026-12-29T21:24:35.000Z",
+  "source_revision": "4a344a4d3337",
   "family": {
     "id": "prosody",
     "title": "Prosody",
-    "labnote_count": 18,
+    "labnote_count": 23,
     "outcomes": {
-      "inconclusive": 4,
-      "mixed": 3,
-      "negative": 8,
-      "positive": 3
+      "inconclusive": 5,
+      "mixed": 5,
+      "negative": 9,
+      "positive": 4
     },
-    "latest_labnote_id": "prosody-018"
+    "latest_labnote_id": "prosody-023"
   },
   "orientation": {
     "purpose": "Compact orientation to the published Prosody record. Follow evidence_url before making substantive claims.",
     "entry_point_policy": "Latest work, latest negative result, and earliest published record; duplicates are removed.",
     "entry_points": [
       {
-        "id": "prosody-018",
-        "title": "conversation-conditioned two-speaker pilot",
-        "date": "2026-09-12",
+        "id": "prosody-023",
+        "title": "Blinded stock WhisperSpeech comparison",
+        "date": "2026-12-29",
         "status": "complete",
-        "outcome": "positive",
-        "question": "Can conversation-aware turn direction produce a convincing two-speaker exchange where isolated line direction does not?",
-        "finding": "All twelve turn files were unique and passed the frozen mechanical duration checks. The isolated and conversation-aware assemblies were 12.61 and 13.25 seconds respectively.",
-        "evidence_url": "https://yurei-so.github.io/research/labnotes/prosody-018/"
+        "outcome": "mixed",
+        "question": "Does stock WhisperSpeech supply an acceptable perceptual baseline relative to stock Kokoro on new conversational utterances?",
+        "finding": "Does stock WhisperSpeech supply an acceptable perceptual baseline relative to stock Kokoro on new conversational utterances?",
+        "evidence_url": "https://yurei-so.github.io/research/labnotes/prosody-023/"
       },
       {
-        "id": "prosody-014",
-        "title": "contrastive-focus instruction-form ablation",
-        "date": "2026-09-11",
+        "id": "prosody-019",
+        "title": "Constrained LLM punctuation pre-pass",
+        "date": "2026-12-27",
         "status": "complete",
         "outcome": "negative",
-        "question": "Does removing the competing focus word from Qwen's instruction restore directional contrastive emphasis?",
-        "finding": "All eight frozen outputs were distinct, complete, and mechanically valid. The owner-local admission review found natural-sounding examples in the set, but no output could honestly be judged both natural and directionally correct. Neither positive-only nor context-only instruct…",
-        "evidence_url": "https://yurei-so.github.io/research/labnotes/prosody-014/"
+        "question": "Can a small language model improve conversational prosody through constrained text edits alone?",
+        "finding": "One listener selected a manual control twice, the model-edited arm zero times, the stock arm zero times, and no winner in four contexts. One manual selection reflected audible difference but was perceived as hesitation rather than the intended reassurance. A manual within-utte…",
+        "evidence_url": "https://yurei-so.github.io/research/labnotes/prosody-019/"
       },
       {
         "id": "prosody-001",
@@ -52,19 +52,29 @@
   },
   "authored_relations_near_entry_points": [
     {
-      "from": "prosody-018",
-      "to": "prosody-017",
-      "type": "reuses-apparatus"
-    },
-    {
-      "from": "prosody-015",
-      "to": "prosody-014",
+      "from": "prosody-023",
+      "to": "prosody-022",
       "type": "extends"
     },
     {
-      "from": "prosody-014",
-      "to": "prosody-013",
+      "from": "prosody-023",
+      "to": "prosody-021",
+      "type": "motivated-by"
+    },
+    {
+      "from": "prosody-021",
+      "to": "prosody-019",
       "type": "extends"
+    },
+    {
+      "from": "prosody-020",
+      "to": "prosody-019",
+      "type": "reuses-data"
+    },
+    {
+      "from": "prosody-019",
+      "to": "prosody-018",
+      "type": "motivated-by"
     },
     {
       "from": "prosody-002",
